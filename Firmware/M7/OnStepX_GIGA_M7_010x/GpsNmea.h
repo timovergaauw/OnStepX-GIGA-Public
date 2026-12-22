@@ -23,6 +23,7 @@ class GpsNmea {
   bool ggaFresh(uint32_t now) const { return ggaSeen && now - lastGga < FreshMs; }
   bool altitudeValid(uint32_t now) const { return fix(now) && ggaFresh(now) && hasAltitude; }
   bool utcValid(uint32_t now) const { return fix(now) && hasUtc; }
+  uint32_t utcAge(uint32_t now) const { return now - lastRmc; }
 
   void feed(char c, uint32_t now) {
     received = true; lastByte = now;
@@ -126,3 +127,4 @@ class GpsNmea {
     return true;
   }
 };
+

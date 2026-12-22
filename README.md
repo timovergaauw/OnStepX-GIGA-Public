@@ -9,7 +9,9 @@ This public repository contains clean release snapshots. See the release notes, 
 
 Arduino GIGA R1 WiFi telescope controller with an M4 OnStepX motion-control core and an M7 touchscreen interface.
 
-**Project status (21 December 2026): OnstepX_Giga_V1 — original working baseline.** The owner accepted Test67b, M7 **0.10x** / M4 **0.08f**, after successful builds, upload, touchscreen startup, measured AUX output D28 (0/3.3 V), and live ATGM336H GPS fix. Earlier indoor mount control and operation of the same mount with a FYSETC OnStepX controller were reported successful. See the [V1 release record](Releases/OnstepX_Giga_V1.md). Full on-sky pointing, tracking/guiding and the final assembled cable/relay system have not been independently field-tested.
+**Project status (21 December 2026): OnstepX_Giga_V1 — original working baseline.** The owner accepted Test67b, M7 **0.10x** / M4 **0.08f**, after successful builds, upload, touchscreen startup, measured AUX output D28 (0/3.3 V), and live ATGM336H GPS fix. Earlier indoor mount control and operation of the same mount with a FYSETC OnStepX controller were reported successful. See the [V1 release record](Releases/OnstepX_Giga_V1.md).
+
+**GPS Edition V1.1 (GPS hardware-validated baseline, M7 V1.1a)** adds optional one-shot GPS synchronization of the active OnStepX site and time using standard commands on M7. V1 is preserved on its own branch; M4 is byte-identical. See the [V1.1 GPS manual, test checklist and download links](Releases/OnstepX_Giga_V1.1.md). The owner confirmed both manual GPS synchronization and automatic GPS synchronization after reboot on actual GIGA hardware on 21 December 2026. Additional regression / negative checks remain open. Full on-sky pointing, tracking/guiding and the final assembled cable/relay system have not been independently field-tested.
 
 ## Hardware
 
@@ -30,7 +32,7 @@ Arduino GIGA R1 WiFi telescope controller with an M4 OnStepX motion-control core
 - `Original` — upstream reference sources, when their licensing and attribution are verified.
 - `Releases` — version information and packaged release archives.
 
-OnstepX_Giga_V1 contains both complete sketch trees and the existing USB catalog files. See [hardware wiring](Hardware/README.md) for the frozen 12-pin cable plan. The complete original baseline is preserved on the V1 branch; earlier development history is retained in the private development archive.
+OnstepX_Giga_V1 contains both complete sketch trees and the existing USB catalog files. See [hardware wiring](Hardware/README.md) for the frozen 12-pin cable plan. The V1 branch contains the original baseline. The V1.1 branch and main contain the GPS hardware-validated baseline. Earlier development history is retained in the private development archive.
 
 ## Build and configuration
 
@@ -46,3 +48,4 @@ This repository includes a top-level **GNU General Public License v3** text. Par
 - Verify pin clearances, heat-set M3 inserts, captive M6 nut, GX20-12 connector and USB access on a printed enclosure.
 - Verify astronomical GoTo alignment, tracking and guiding with the physical mount.
 - Validate standalone mounting and connection instructions against released source files.
+

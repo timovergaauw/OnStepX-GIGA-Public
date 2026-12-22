@@ -1,5 +1,6 @@
 #include "Ephemeris.hpp"
 #include "GpsNmea.h"
+#include "GpsSync.h"
 #define SWS_HOTSPOT_NAME "OnStep-SWS"
 #include <cstdlib>
 #include <atomic>
@@ -65,6 +66,7 @@ static bool handUsbWorkerReady=false;
 static std::atomic<bool> handUsbExit{false};
 static bool shutdownConfirm=false;
 static void shutdownSystem();
+static void stopGpsAuto(const char *why);
 static void handUsbWorker(){
  while(!handUsbExit.load()){
    if(handUsbState.load()==1) handUsbState.store(keepAlive()?2:3);
@@ -78,7 +80,7 @@ std::string command(const char *cmd, bool noReply=false) {
  if(submitted==0)return "@BUSY";
  if(submitted!=1)return "@SUBMIT_ERROR";
  unsigned long ka=millis(); bool usbOK=true;
- for(int i=0;i<100;i++){delay(50); auto r=RPC.call("gigaResult").as<std::string>(); if(r!="@PENDING")return usbOK?r:"@USB_ERROR";
+ for(int i=0;i<100;i++){delay(50); serviceGps(); auto r=RPC.call("gigaResult").as<std::string>(); if(r!="@PENDING")return usbOK?r:"@USB_ERROR";
  if(millis()-ka>=1000UL){ka=millis(); if(!keepAlive())usbOK=false;}}
  return "@TIMEOUT";
 }
@@ -209,6 +211,7 @@ void resultAction(const char *label,const std::string &r){
  uiFooter(actionMessage.c_str()); lastPoll=millis()-500UL;pollIndex=4;
 }
 void mountAction(const char *label,const char *cmd,bool blind,int x,int y,int w,int h){
+ stopGpsAuto("Auto skipped - mount control used");
  flashAction(x,y,w,h,label); auto r=command(cmd,blind);resultAction(label,r);
 }
 bool coordOK(const std::string &v,bool dec){
@@ -301,6 +304,7 @@ void saveConfig(int d){
  else configResult(persisted?"Partial apply / NV saved; review edits":"USB save failed; review edits",false);
 }
 void targetAction(bool sync){
+ stopGpsAuto("Auto skipped - target control used");
  const auto ra=drafts[4][0],de=drafts[4][1];
  if(!coordOK(ra,false)||!coordOK(de,true)){resultAction("Target","Enter RA HH:MM:SS and DEC +DD*MM[:SS]");return;}
  auto r=command((std::string(":Sr")+ra+"#").c_str());if(r!="1"&&r!="1#"){resultAction("RA rejected",r);return;}
@@ -486,7 +490,7 @@ void alignmentTouch(int x,int y){
  refreshAlignment();if(read){configResult("Alignment status refreshed",alignKnown);return;}
  if(!alignKnown||!alignIdle()){configResult("Mount not ready / moving / parked",false);return;}
  bool tracking=!alignHas('n');
- if(start){if(tracking||!alignHas('H')||alignChoice<1||alignActiveUI()){configResult("Home, tracking off, select stars",false);return;}char q[]={':','A',char('0'+alignChoice),'#',0};bool ok=accepted(command(q));refreshAlignment();configResult(ok&&alignActiveUI()?"Alignment started":"Start not verified",ok&&alignActiveUI());return;}
+ if(start){stopGpsAuto("Auto skipped - alignment requested");if(tracking||!alignHas('H')||alignChoice<1||alignActiveUI()){configResult("Home, tracking off, select stars",false);return;}char q[]={':','A',char('0'+alignChoice),'#',0};bool ok=accepted(command(q));refreshAlignment();configResult(ok&&alignActiveUI()?"Alignment started":"Start not verified",ok&&alignActiveUI());return;}
  if(accept){if(!tracking||!alignActiveUI()){configResult("No active alignment",false);return;}int before=alignCurrent;bool ok=accepted(command(":A+#"));refreshAlignment();bool verified=ok&&alignKnown&&alignCurrent>before;configResult(verified?"Star accepted":"Accept not verified; read status",verified);return;}
  if(save){if(alignMax<2||alignActiveUI()||alignCurrent<2||!mounted||!running){configResult("No completed model / USB unavailable",false);return;}bool ok=accepted(command(":AW#"));bool nv=ok&&saveSnapshot();configResult(nv?"Model write accepted; NV verified":"Model save failed",nv);return;}
  if(polar){if(alignMax<2||!alignEquatorial()||!tracking||alignActiveUI()||alignCurrent<2){configResult("Polar refine unavailable",false);return;}auto r=alignRead(":MP#");configResult(r=="0"?"Polar GoTo accepted; adjust mount":"Polar GoTo rejected",r=="0");}
@@ -1092,6 +1096,86 @@ static void coordinateKey(int k){
 }
 
 #include "AuxQuick.h"
+// V1.1 optional boot synchronization. M4 and its NV format are unchanged.
+// Independent USB preference: invalid/missing record means OFF.
+static bool gpsAutoPref=false,gpsAutoArmed=false;
+static uint32_t gpsAutoStarted=0,gpsAutoLastCheck=0;
+static std::string gpsSyncMessage="Not synchronized";
+static bool gpsSyncError=false;
+static const char *gpsPrefFile="GPSAUTO.BIN";
+
+static bool readGpsPref(bool &enabled){
+ enabled=false;mbed::File f;uint8_t rec[12];uint8_t extra;
+ if(f.open(&fs,gpsPrefFile,O_RDONLY)!=0)return false;
+ int n=f.read(rec,sizeof(rec));int tail=f.read(&extra,1);int closed=f.close();
+ if(n!=int(sizeof(rec))||tail!=0||closed!=0||memcmp(rec,"GPS1",4)!=0||
+    get32(rec+4)>1||crc32(rec,8)!=get32(rec+8))return false;
+ enabled=get32(rec+4)==1;return true;
+}
+static bool writeGpsPref(bool enabled){
+ if(!mounted||handUsbState.load()==1)return false;
+ uint8_t rec[12];memcpy(rec,"GPS1",4);put32(rec+4,enabled?1:0);put32(rec+8,crc32(rec,8));
+ mbed::File f;if(f.open(&fs,gpsPrefFile,O_WRONLY|O_CREAT|O_TRUNC)!=0)return false;
+ bool ok=f.write(rec,sizeof(rec))==int(sizeof(rec));
+ if(ok)ok=f.sync()==0;
+ if(f.close()!=0)ok=false;
+ bool actual=false;
+ return ok&&readGpsPref(actual)&&actual==enabled;
+}
+static void gpsReport(const char *message,bool error=false){
+ gpsSyncMessage=message;gpsSyncError=error;Serial.println(message);
+ if(detailPage==18)drawPage();
+}
+static void stopGpsAuto(const char *why){
+ if(!gpsAutoArmed)return;
+ gpsAutoArmed=false;gpsReport(why);
+}
+static void syncGps(bool automatic){
+ gpsAutoArmed=false; // exactly one attempt; manual also consumes the boot attempt
+ if(!running||!mounted||heldDirection||shutdownConfirm||handUsbState.load()==1){
+   gpsReport("GPS sync unavailable",true);return;
+ }
+ gpsReport(automatic?"Auto sync in progress...":"GPS sync in progress...");
+ const auto result=GpsSync::apply(gpsMonitor,
+   [](const char *q){
+     auto r=command(q);
+     // Keep the UTC/site-offset wire replies visible for the hardware test.
+     if(!strncmp(q,":SC",3)||!strncmp(q,":SL",3)||!strcmp(q,":GG#")||
+        !strcmp(q,":GX80#")||!strcmp(q,":GX81#")||!strcmp(q,":GX89#")){
+       Serial.print("GPS sync ");Serial.print(q);Serial.print(" -> ");Serial.println(r.c_str());
+     }
+     return r;
+   },
+   [](){return uint32_t(millis());},[](){serviceGps();});
+ if(!result.ok){
+   auto msg=std::string(result.attempted?"Partial sync - ":"")+result.message;
+   gpsReport(msg.c_str(),true);return;
+ }
+ if(!saveSnapshot()){gpsReport("GPS applied; USB save not verified",true);return;}
+ gpsReport(result.message);
+}
+static void toggleGpsAuto(){
+ // Changing the setting affects the next start, not a live mount session.
+ gpsAutoArmed=false;
+ bool wanted=!gpsAutoPref;
+ if(!writeGpsPref(wanted)){
+   bool actual=false;gpsAutoPref=readGpsPref(actual)&&actual;
+   gpsReport("Auto setting not saved - check USB",true);return;
+ }
+ gpsAutoPref=wanted;
+ gpsReport(wanted?"Auto ON saved - next boot":"Auto OFF saved");
+}
+static void serviceGpsAuto(){
+ if(!gpsAutoArmed)return;
+ if(heldDirection||shutdownConfirm){stopGpsAuto("Auto skipped - mount in use");return;}
+ if(millis()-gpsAutoStarted>=600000UL){stopGpsAuto("Auto expired - use Sync GPS");return;}
+ if(millis()-gpsAutoLastCheck<2000UL)return;
+ gpsAutoLastCheck=millis();
+ auto cmd=[](const char *q){return command(q);};
+ if(!GpsSync::idle(cmd)){stopGpsAuto("Auto skipped - Home / idle required");return;}
+ serviceGps();
+ if(GpsSync::validFix(gpsMonitor,millis()))syncGps(true);
+}
 static void drawGpsValues(){
  uint32_t now=millis();bool fix=gpsMonitor.fix(now);
  const char *status=fix?"FIX":gpsMonitor.nmea(now)?"Waiting for fix":gpsMonitor.receiving(now)?"No valid NMEA":"No GPS data";
@@ -1114,8 +1198,11 @@ static void drawGpsValues(){
 }
 static void drawGpsPage(){
  tile(10,122,780,304);uiText(24,138,"ATGM336H GPS - live");
- drawGpsValues();buttonUI(24,378,180,40,"Back");
- uiText(225,390,"Read only - mount site/time unchanged",muted(),1);
+ drawGpsValues();
+ uiText(24,338,gpsSyncMessage.c_str(),gpsSyncError?0xf800:0x07e0,gpsSyncMessage.size()>60?1:2);
+ buttonUI(24,378,180,40,"Back");
+ buttonUI(215,378,260,40,"Sync GPS");
+ buttonUI(486,378,278,40,gpsAutoPref?"Auto boot ON":"Auto boot OFF",gpsAutoPref);
 }
 
 void drawDetail(){
@@ -1152,7 +1239,13 @@ void drawDetail(){
  buttonUI(24,378,180,40,"Back");buttonUI(215,378,180,40,"Cancel edits");if(detailPage==5){buttonUI(410,378,180,40,"Read / select");buttonUI(600,378,170,40,"Previous object");}else if(detailPage==4)uiText(410,390,"Enter both target coordinates",muted());else if(detailPage==1){buttonUI(410,378,170,40,"Read");buttonUI(585,378,180,40,"Save");}else uiText(410,390,"Local preview only",muted());
 }
 void detailTouch(int x,int y){
- if(detailPage==18){if(x>=24&&x<204&&y>=378&&y<418){detailPage=-1;drawPage();}return;}
+ if(detailPage==18){
+  if(y>=378&&y<418){
+   if(x>=24&&x<204){detailPage=-1;drawPage();}
+   else if(x>=215&&x<475)syncGps(false);
+   else if(x>=486&&x<764)toggleGpsAuto();
+  }return;
+ }
  if(detailPage==3){if(y>=378&&y<418){if(x>=24&&x<204){detailPage=-1;drawPage();}else if(x>=410&&x<770){readConfig(3);drawSiteValues();}}return;}
 
  if(detailPage==17&&editRow<0){homeSettingsTouch(x,y);return;}
@@ -1214,7 +1307,7 @@ static void detectExtras(){
 }
 void drawPage(){
  if(shutdownConfirm){display.fillScreen(bg());uiText(24,70,"Shutdown system?",0xffff,3);uiText(24,145,"Stop mount and safely close USB storage.");uiText(24,185,"Disconnect SWS / app control before shutdown.");uiText(24,225,"Unsaved edits will not be applied.");buttonUI(24,350,240,60,"Cancel");buttonUI(520,350,240,60,"Shutdown",true);return;}
- display.fillScreen(bg());display.fillRect(0,0,800,55,panel());uiText(12,13,"OnStepX GIGA",0xffff,3);uiText(310,18,"M7 0.10x / M4 0.08f",muted(),1);buttonUI(670,8,120,38,night?"Day":"Night");buttonUI(570,8,90,38,"Dim");buttonUI(450,8,110,38,"Power");
+ display.fillScreen(bg());display.fillRect(0,0,800,55,panel());uiText(12,13,"OnStepX GIGA",0xffff,3);uiText(310,18,"V1.1a / M4 0.08f",muted(),1);buttonUI(670,8,120,38,night?"Day":"Night");buttonUI(570,8,90,38,"Dim");buttonUI(450,8,110,38,"Power");
  // Main navigation: fixed size 2; 12 characters fit in 152 pixels.
  for(int i=0;i<5;i++){
    int x=8+i*158;
@@ -1222,7 +1315,7 @@ void drawPage(){
    display.fillRoundRect(x,64,152,46,5,fill);
    uiText(x+(152-(int)strlen(tabs[i])*12)/2,79,tabs[i],0xffff,2);
  }
- if(detailPage>=0){drawDetail();uiFooter(actionMessage.empty()?(detailPage==18?"GPS monitor | UTC and east-positive longitude":detailPage==3?"Location and time via SWS / OnStepX":detailPage==4?"GoTo / Sync active":detailPage==12?"Read status after GoTo / centering":detailPage==11?"Select settings; Save to apply":"Read / edit / apply"):actionMessage.c_str(),configError?0xf800:0x07e0);return;}
+ if(detailPage>=0){drawDetail();uiFooter(actionMessage.empty()?(detailPage==18?"Home, tracking OFF, before alignment | UTC / E+":detailPage==3?"Location and time via SWS / OnStepX":detailPage==4?"GoTo / Sync active":detailPage==12?"Read status after GoTo / centering":detailPage==11?"Select settings; Save to apply":"Read / edit / apply"):actionMessage.c_str(),configError?0xf800:0x07e0);return;}
  if(page==0){tile(10,122,470,304);tile(492,122,298,304);uiText(24,138,"Controller status");uiText(506,138,"USB storage");char b[40];snprintf(b,sizeof(b),"Bank %c / seq %lu",active==0?'A':active==1?'B':'-',(unsigned long)seq);uiText(506,176,b);uiText(506,208,mounted?"Mounted":"Not mounted");uiText(506,240,saved?"Snapshot verified":"Not verified");uiText(506,274,"Motor setup via SWS",muted());uiText(506,302,touchOK?"Touch ready":"Touch unavailable");uiText(506,326,"SWS hotspot (configured)",muted(),1);uiText(506,343,SWS_HOTSPOT_NAME,0xffff,strlen(SWS_HOTSPOT_NAME)<=23?2:1);drawQuickAux();}
  if(page==1){tile(10,122,390,304);tile(406,122,384,304);uiText(24,138,"Coordinates");uiText(420,138,"Mount status");uiText(420,284,"Raw status:",muted());auto v=shown(4);display.fillRect(420,308,350,26,panel());uiText(420,312,v.c_str(),muted(),2);buttonUI(414,365,120,48,"Track ON");buttonUI(540,365,120,48,"Track OFF");buttonUI(666,365,120,48,"Tracking");}
  if(page==2){tile(10,122,390,304);tile(406,122,384,304);drawHandButtons();uiText(24,400,"Hold to move",muted());uiText(420,138,"Current position");static const char *rateNames[]={"0.25x","0.5x","1x","2x","4x","8x","20x","48x","50% GoTo","100% GoTo"};buttonUI(420,270,45,40,"-");buttonUI(470,270,120,40,rateNames[selectedRate],true);buttonUI(595,270,45,40,"+");buttonUI(650,270,120,40,handHomeConfirm?"Confirm Home":"Set Home",handHomeConfirm);buttonUI(420,320,110,40,"GoTo");buttonUI(540,320,110,40,"Sync");buttonUI(660,320,110,40,"Park");buttonUI(420,370,110,40,"Home");buttonUI(540,370,110,40,"Unpark");buttonUI(660,370,110,40,"Set Park");}
@@ -1256,10 +1349,11 @@ void serviceUI(){
  if(count==1&&!wasDown){Serial.print("TOUCH x=");Serial.print(x);Serial.print(" y=");Serial.println(y);
  if(!(page==2&&detailPage<0&&x>=650&&x<770&&y>=270&&y<310))handHomeConfirm=false;
  if(handHit(x,y)){
+   stopGpsAuto("Auto skipped - hand control used");
    int d=handHit(x,y); visualDirection=d; handButton(d,d==2?25:d==3?265:145,d==1?140:d==4?310:225,d==1?"   N":d==2?"   W":d==3?"   E":"   S"); if(RPC.call("handStart",d,selectedRate).as<int>()==1){heldDirection=d;lastHandBeat=millis();uiFooter("Direction requested - hold to move");}else uiFooter("Hand control rejected",0xf800);
  }
  else if(page==2&&detailPage<0&&x>=145&&x<255&&y>=225&&y<300){RPC.call("handStop",1).as<int>();stopFlash=true;stopFlashAt=millis();handButton(5,145,225," STOP");uiFooter("STOP requested");}
- else if(x>=450&&x<560&&y>=8&&y<46){shutdownConfirm=true;drawPage();}
+ else if(x>=450&&x<560&&y>=8&&y<46){stopGpsAuto("Auto skipped - shutdown requested");shutdownConfirm=true;drawPage();}
  else if(x>=570&&x<660&&y>=8&&y<46){dimLevel=(dimLevel+1)%3;drawPage();}
  else if(x>=670&&x<790&&y>=8&&y<46){night=!night;drawPage();}
  else if(y>=64&&y<110&&x>=8&&x<798){int next=(x-8)/158;if(next<5){handHomeConfirm=false;homeConfirm=0;page=next;morePage=-1;detailPage=-1;editRow=-1;if(page==4)detectExtras();if(page==0)quickAuxRead(true);drawPage();}}
@@ -1293,7 +1387,7 @@ bool saveSnapshot(){
  if(saved && gen==savedGeneration){r=RPC.call("nvRelease").as<int>();return r==1?true:failSave("NV RELEASE unchanged",r);}
  Serial.print("NV TRANSFER generation ");Serial.println(gen);
  bool linkOK=true; unsigned long ka=millis();
- for(int i=0;i<8192;i++){put32(snapshot+i*4,RPC.call("nvWord",i).as<uint32_t>());if(millis()-ka>=1000UL){ka=millis();if(!keepAlive()){linkOK=false;break;}}}
+ for(int i=0;i<8192;i++){put32(snapshot+i*4,RPC.call("nvWord",i).as<uint32_t>());if((i&31)==0)serviceGps();if(millis()-ka>=1000UL){ka=millis();if(!keepAlive()){linkOK=false;break;}}}
  Serial.println("NV TRANSFER done");
  Serial.println("NV RELEASE begin");
  r=RPC.call("nvRelease").as<int>(); if(r!=1)return failSave("NV RELEASE",r);
@@ -1352,8 +1446,8 @@ static void shutdownSystem(){
  else{uiText(24,90,"USB UNMOUNT FAILED",0xf800,3);uiText(24,165,"Do not remove USB - check serial log",0xf800);Serial.println(r);}
 }
 void setup(){
- Serial.begin(115200);Serial3.begin(9600);display.begin();display.setRotation(1);display.fillScreen(0);display.setTextSize(2);display.setTextColor(0xffff);display.setCursor(12,12);display.println("GIGA 0.10x - Test67");
- Serial.println("M7 port: 0.10x"); RPC.begin();delay(2000);
+ Serial.begin(115200);Serial3.begin(9600);display.begin();display.setRotation(1);display.fillScreen(0);display.setTextSize(2);display.setTextColor(0xffff);display.setCursor(12,12);display.println("GIGA V1.1a - GPS Edition");
+ Serial.println("M7 port: V1.1a (0.10x GPS)"); RPC.begin();delay(2000);
  auto version=RPC.call("gigaPortVersion").as<std::string>();
  Serial.print("M4 port: ");Serial.println(version.c_str());
  if(version!="0.08f"){line("M4 version mismatch",false);return;}
@@ -1372,8 +1466,15 @@ void setup(){
  if(!saveSnapshot()){stop("Initial save FAILED");return;}line("NV saved / verified");line("Serial: enter :command#");Serial.println("! : no-reply prefix, e.g. !:Q#");Serial.println("B=20 read commands");line("U=save/unmount, C=check NV");running=true;
  handUsbWorkerReady=(handUsbThread.start(handUsbWorker)==osOK);
  if(!handUsbWorkerReady)Serial.println("Hand USB worker unavailable; using idle-only keepalive");
- touchOK=touch.begin();uiReady=true;quickAuxRead(true);drawPage();
- Serial.println("UI 0.10x ready - mount controls active");
+ touchOK=touch.begin();uiReady=true;quickAuxRead(true);
+ readGpsPref(gpsAutoPref);
+ // Discard UART backlog accumulated before startup; only new NMEA can arm sync.
+ while(Serial3.available())Serial3.read();
+ gpsMonitor=GpsNmea();
+ gpsAutoArmed=gpsAutoPref;gpsAutoStarted=millis();gpsAutoLastCheck=gpsAutoStarted-2000UL;
+ if(gpsAutoArmed)gpsSyncMessage="Auto waiting for fix (Home / idle)";
+ drawPage();
+ Serial.println("UI V1.1a ready - mount controls active");
 }
 void loop(){
  serviceGps();
@@ -1381,6 +1482,7 @@ void loop(){
  // Touch and hand watchdog always take priority over background USB I/O.
  static unsigned long lastHandUsb=0;
  if(heldDirection){
+   stopGpsAuto("Auto skipped - hand control used");
    serviceUI();
  }
  int usbState=handUsbState.load();
@@ -1423,6 +1525,7 @@ void loop(){
        } else {
          Serial.print("CMD: ");Serial.println(input);
          bool noReply=input[0]=='!';
+         stopGpsAuto("Auto skipped - serial control used");
          auto reply=command(input+(noReply?1:0),noReply);
          Serial.print("REPLY: ");Serial.println(reply.c_str());
        }
@@ -1436,5 +1539,7 @@ void loop(){
  static unsigned long lastKA=0; if(millis()-lastKA>=1000UL){lastKA=millis();if(!keepAlive()){failSave("KEEPALIVE idle");running=false;return;}}
  static unsigned long last=0;if(millis()-last>=2000){last=millis();uint32_t old=seq;if(!saveSnapshot()){Serial.println("SAVE FAILED - stop test");unmountUSB();running=false;return;}if(seq!=old){Serial.print("Saved seq ");Serial.println(seq);if(uiReady&&!shutdownConfirm&&detailPage<0&&page==0)drawPage();}}
  serviceUI();
+ if(running&&!heldDirection&&!wasDown)serviceGpsAuto();
  delay(20);
 }
+
