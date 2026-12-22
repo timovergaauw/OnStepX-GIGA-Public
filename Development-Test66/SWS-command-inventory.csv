@@ -1,0 +1,192 @@
+SWS source,command literal,M7 lexical match only
+auxiliary/Auxiliary.cpp,":SXX%c,C%s#",literal/prefix found
+auxiliary/Auxiliary.cpp,":SXX%c,D%s#",literal/prefix found
+auxiliary/Auxiliary.cpp,":SXX%c,E%s#",literal/prefix found
+auxiliary/Auxiliary.cpp,":SXX%c,S%s#",literal/prefix found
+auxiliary/Auxiliary.cpp,":SXX%c,V%s#",literal/prefix found
+auxiliary/Auxiliary.cpp,":SXX%c,Z%s#",literal/prefix found
+focuser/BacklashTcfTile.cpp,:FC%s#,literal/prefix found
+focuser/BacklashTcfTile.cpp,:Fb%d#,literal/prefix found
+focuser/BacklashTcfTile.cpp,:Fc%s#,literal/prefix found
+focuser/BacklashTcfTile.cpp,:Fd%d#,literal/prefix found
+focuser/HomeTile.cpp,:FH#,not found literally; manual review
+focuser/HomeTile.cpp,:Fh#,literal/prefix found
+focuser/SelectTile.cpp,:FA1#,not found literally; manual review
+focuser/SelectTile.cpp,:FA2#,not found literally; manual review
+focuser/SelectTile.cpp,:FA3#,not found literally; manual review
+focuser/SelectTile.cpp,:FA4#,not found literally; manual review
+focuser/SelectTile.cpp,:FA5#,not found literally; manual review
+focuser/SelectTile.cpp,:FA6#,not found literally; manual review
+focuser/SlewingTile.cpp,:F2#:F+#,not found literally; manual review
+focuser/SlewingTile.cpp,:F2#:F-#,not found literally; manual review
+focuser/SlewingTile.cpp,:F4#:F+#,not found literally; manual review
+focuser/SlewingTile.cpp,:F4#:F-#,not found literally; manual review
+focuser/SlewingTile.cpp,:F5#,not found literally; manual review
+focuser/SlewingTile.cpp,:F6#,not found literally; manual review
+focuser/SlewingTile.cpp,:F7#,not found literally; manual review
+focuser/SlewingTile.cpp,:F8#,not found literally; manual review
+focuser/SlewingTile.cpp,:F9#,not found literally; manual review
+focuser/SlewingTile.cpp,:FQ#,literal/prefix found
+focuser/SlewingTile.cpp,:FS%d#,literal/prefix found
+index/AxisTile.cpp,":GXA%d,%d#",literal/prefix found
+index/AxisTile.cpp,":GXA%d,0#",literal/prefix found
+index/AxisTile.cpp,":GXA%d,M#",literal/prefix found
+index/AxisTile.cpp,":SXA%d,%d,%s#",literal/prefix found
+index/AxisTile.cpp,":SXA%d,R#",literal/prefix found
+index/AxisTile.cpp,":SXEM,0#",not found literally; manual review
+index/Index.cpp,":SXAC,0#",not found literally; manual review
+index/Index.cpp,":SXAC,1#",not found literally; manual review
+index/ServoTile.cpp,":GXA%d,1#",literal/prefix found
+index/ServoTile.cpp,:GXS%d#,literal/prefix found
+index/StallGuardTile.cpp,:GXSG%d#,literal/prefix found
+index/StatusTile.cpp,:ENVRESET#,not found literally; manual review
+index/StatusTile.cpp,:ERESET#,not found literally; manual review
+index/StatusTile.cpp,:GVH#,not found literally; manual review
+index/StatusTile.cpp,:GXEM#,not found literally; manual review
+index/StatusTile.cpp,":SXEM,%s#",not found literally; manual review
+mount/AlignTile.cpp,:A+#,literal/prefix found
+mount/AlignTile.cpp,:A1#,not found literally; manual review
+mount/AlignTile.cpp,:A2#,not found literally; manual review
+mount/AlignTile.cpp,:A3#,not found literally; manual review
+mount/AlignTile.cpp,:A4#,not found literally; manual review
+mount/AlignTile.cpp,:A5#,not found literally; manual review
+mount/AlignTile.cpp,:A6#,not found literally; manual review
+mount/AlignTile.cpp,:A7#,not found literally; manual review
+mount/AlignTile.cpp,:A8#,not found literally; manual review
+mount/AlignTile.cpp,:A9#,not found literally; manual review
+mount/AlignTile.cpp,:MP#,literal/prefix found
+mount/AlignTile.cpp,:Q#,literal/prefix found
+mount/CoordinateTile.cpp,:SEO#,not found literally; manual review
+mount/GotoTile.cpp,:MN#,not found literally; manual review
+mount/GotoTile.cpp,:MS#,literal/prefix found
+mount/GotoTile.cpp,:Q#,literal/prefix found
+mount/GotoTile.cpp,":SX93,1#",not found literally; manual review
+mount/GotoTile.cpp,":SX93,2#",not found literally; manual review
+mount/GotoTile.cpp,":SX93,3#",not found literally; manual review
+mount/GotoTile.cpp,":SX93,4#",not found literally; manual review
+mount/GotoTile.cpp,":SX93,5#",not found literally; manual review
+mount/GotoTile.cpp,":SX94,0#",not found literally; manual review
+mount/GotoTile.cpp,":SX94,1#",not found literally; manual review
+mount/GotoTile.cpp,":SX94,2#",not found literally; manual review
+mount/GotoTile.cpp,":SX95,0#",not found literally; manual review
+mount/GotoTile.cpp,":SX95,1#",not found literally; manual review
+mount/GotoTile.cpp,":SX96,A#",not found literally; manual review
+mount/GotoTile.cpp,":SX96,B#",not found literally; manual review
+mount/GotoTile.cpp,":SX96,E#",not found literally; manual review
+mount/GotoTile.cpp,":SX96,W#",not found literally; manual review
+mount/GotoTile.cpp,":SX97,0#",not found literally; manual review
+mount/GotoTile.cpp,":SX97,1#",not found literally; manual review
+mount/GotoTile.cpp,":SX98,0#",not found literally; manual review
+mount/GotoTile.cpp,":SX98,1#",not found literally; manual review
+mount/GotoTile.cpp,":SX99,1#",literal/prefix found
+mount/GuideTile.cpp,:CS#,not found literally; manual review
+mount/GuideTile.cpp,:Me#,not found literally; manual review
+mount/GuideTile.cpp,:Mn#,not found literally; manual review
+mount/GuideTile.cpp,:Ms#,not found literally; manual review
+mount/GuideTile.cpp,:Mw#,not found literally; manual review
+mount/GuideTile.cpp,:Q#,literal/prefix found
+mount/GuideTile.cpp,:Qe#,not found literally; manual review
+mount/GuideTile.cpp,:Qn#,not found literally; manual review
+mount/GuideTile.cpp,:Qs#,not found literally; manual review
+mount/GuideTile.cpp,:Qw#,not found literally; manual review
+mount/GuideTile.cpp,:R0#,not found literally; manual review
+mount/GuideTile.cpp,:R1#,not found literally; manual review
+mount/GuideTile.cpp,:R2#,not found literally; manual review
+mount/GuideTile.cpp,:R3#,not found literally; manual review
+mount/GuideTile.cpp,:R4#,not found literally; manual review
+mount/GuideTile.cpp,:R5#,not found literally; manual review
+mount/GuideTile.cpp,:R6#,not found literally; manual review
+mount/GuideTile.cpp,:R7#,not found literally; manual review
+mount/GuideTile.cpp,:R8#,not found literally; manual review
+mount/GuideTile.cpp,:R9#,not found literally; manual review
+mount/HomeParkTile.cpp,:h?#,literal/prefix found
+mount/HomeParkTile.cpp,:hA0#,literal/prefix found
+mount/HomeParkTile.cpp,:hA1#,literal/prefix found
+mount/HomeParkTile.cpp,:hC#,literal/prefix found
+mount/HomeParkTile.cpp,":hC1,%ld#",literal/prefix found
+mount/HomeParkTile.cpp,":hC1,R#",literal/prefix found
+mount/HomeParkTile.cpp,":hC2,%ld#",literal/prefix found
+mount/HomeParkTile.cpp,":hC2,R#",literal/prefix found
+mount/HomeParkTile.cpp,:hF#,literal/prefix found
+mount/HomeParkTile.cpp,:hP#,literal/prefix found
+mount/HomeParkTile.cpp,:hQ#,literal/prefix found
+mount/HomeParkTile.cpp,:hR#,literal/prefix found
+mount/LibraryTile.cpp,:L!#,not found literally; manual review
+mount/LibraryTile.cpp,:L$#,not found literally; manual review
+mount/LibraryTile.cpp,:L?#,literal/prefix found
+mount/LibraryTile.cpp,:LB#,literal/prefix found
+mount/LibraryTile.cpp,:LD#,not found literally; manual review
+mount/LibraryTile.cpp,:LI#,literal/prefix found
+mount/LibraryTile.cpp,:LIG#,literal/prefix found
+mount/LibraryTile.cpp,:LL#,not found literally; manual review
+mount/LibraryTile.cpp,:LN#,literal/prefix found
+mount/LibraryTile.cpp,:LR#,not found literally; manual review
+mount/LibraryTile.cpp,:Lo%d#,literal/prefix found
+mount/LibraryTile.cpp,:Lo%ld#,literal/prefix found
+mount/LibraryTile.cpp,:Lo0#,not found literally; manual review
+mount/LimitsTile.cpp,:$BD%d#,not found literally; manual review
+mount/LimitsTile.cpp,:$BR%d#,not found literally; manual review
+mount/LimitsTile.cpp,:%BD#,literal/prefix found
+mount/LimitsTile.cpp,:%BR#,literal/prefix found
+mount/LimitsTile.cpp,:GXE%c#,literal/prefix found
+mount/LimitsTile.cpp,:GXE9#,literal/prefix found
+mount/LimitsTile.cpp,:GXEA#,literal/prefix found
+mount/LimitsTile.cpp,:Gh#,literal/prefix found
+mount/LimitsTile.cpp,:Go#,literal/prefix found
+mount/LimitsTile.cpp,":SXE9,%d#",literal/prefix found
+mount/LimitsTile.cpp,":SXEA,%d#",literal/prefix found
+mount/LimitsTile.cpp,:Sh%d#,literal/prefix found
+mount/LimitsTile.cpp,:So%d#,literal/prefix found
+mount/PecTile.cpp,:$QZ!#,literal/prefix found
+mount/PecTile.cpp,:$QZ+#,literal/prefix found
+mount/PecTile.cpp,:$QZ-#,literal/prefix found
+mount/PecTile.cpp,:$QZ/#,literal/prefix found
+mount/PecTile.cpp,:$QZ?#,literal/prefix found
+mount/PecTile.cpp,:$QZZ#,literal/prefix found
+mount/PecTile.cpp,:GXE7#,not found literally; manual review
+mount/PecTile.cpp,":SXE7,%s#",not found literally; manual review
+mount/SiteTile.cpp,:GG#,literal/prefix found
+mount/SiteTile.cpp,:Gg#,literal/prefix found
+mount/SiteTile.cpp,:GgH#,not found literally; manual review
+mount/SiteTile.cpp,:Gt#,literal/prefix found
+mount/SiteTile.cpp,:GtH#,not found literally; manual review
+mount/SiteTile.cpp,:SC%02d/%02d/%02d#,literal/prefix found
+mount/SiteTile.cpp,:SG%c%02d:%02d#,literal/prefix found
+mount/SiteTile.cpp,:SL%02d:%02d:%02d#,literal/prefix found
+mount/SiteTile.cpp,:Sg%c%03d*%02d#,literal/prefix found
+mount/SiteTile.cpp,:Sg%c%03d*%02d:%02d#,literal/prefix found
+mount/SiteTile.cpp,:St%c%02d*%02d:%02d#,literal/prefix found
+mount/TrackingTile.cpp,:T+#,literal/prefix found
+mount/TrackingTile.cpp,:T-#,literal/prefix found
+mount/TrackingTile.cpp,:T1#,literal/prefix found
+mount/TrackingTile.cpp,:T2#,literal/prefix found
+mount/TrackingTile.cpp,:TK#,literal/prefix found
+mount/TrackingTile.cpp,:TL#,literal/prefix found
+mount/TrackingTile.cpp,:TQ#,literal/prefix found
+mount/TrackingTile.cpp,:TR#,literal/prefix found
+mount/TrackingTile.cpp,:TS#,literal/prefix found
+mount/TrackingTile.cpp,:Td#,literal/prefix found
+mount/TrackingTile.cpp,:Te#,literal/prefix found
+mount/TrackingTile.cpp,:Tn#,literal/prefix found
+mount/TrackingTile.cpp,:To#,literal/prefix found
+mount/TrackingTile.cpp,:Tr#,literal/prefix found
+network/Network.cpp,:ERESET#,not found literally; manual review
+rotator/BacklashTile.cpp,:rb#,literal/prefix found
+rotator/BacklashTile.cpp,:rb%d#,literal/prefix found
+rotator/DeRotatorTile.cpp,:r+#,literal/prefix found
+rotator/DeRotatorTile.cpp,:r-#,literal/prefix found
+rotator/DeRotatorTile.cpp,:rP#,literal/prefix found
+rotator/DeRotatorTile.cpp,:rR#,literal/prefix found
+rotator/HomeTile.cpp,:rC#,literal/prefix found
+rotator/HomeTile.cpp,:rF#,literal/prefix found
+rotator/SlewingTile.cpp,:r1#:rc#:r<#,not found literally; manual review
+rotator/SlewingTile.cpp,:r1#:rc#:r>#,not found literally; manual review
+rotator/SlewingTile.cpp,:r3#:rc#:r<#,not found literally; manual review
+rotator/SlewingTile.cpp,:r3#:rc#:r>#,not found literally; manual review
+rotator/SlewingTile.cpp,:r5#,not found literally; manual review
+rotator/SlewingTile.cpp,:r6#,not found literally; manual review
+rotator/SlewingTile.cpp,:r7#,not found literally; manual review
+rotator/SlewingTile.cpp,:r8#,not found literally; manual review
+rotator/SlewingTile.cpp,:r9#,not found literally; manual review
+rotator/SlewingTile.cpp,:rQ#,literal/prefix found
+rotator/SlewingTile.cpp,:rS%s#,literal/prefix found

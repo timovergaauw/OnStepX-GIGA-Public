@@ -1,0 +1,1 @@
+M7 0.10p / M4 0.08e. Guide timeout 120 s. USB catalog browser, user append, target preview. CSV files at USB root: NamedStars.csv BrightStars.csv Messier.csv NGC.csv IC.csv UserObjects.csv. Each row name,type,HH:MM:SS,+DD*MM:SS (coordinates of date, NOT J2000). No catalog data or solar ephemeris supplied. Existing OnStep library retained. No compile/hardware test.

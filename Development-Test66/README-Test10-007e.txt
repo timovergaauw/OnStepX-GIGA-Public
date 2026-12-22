@@ -1,0 +1,1 @@
+0.07e: graphical preview only. M4 0.06a unchanged. Upload M7 with 1MB+1MB split. All new controls disabled except navigation. Existing live fields and serial interface retained. Test all detail pages, Back, Night, C and U. Not compiled or hardware tested.

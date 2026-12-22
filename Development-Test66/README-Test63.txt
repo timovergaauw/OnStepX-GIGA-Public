@@ -1,0 +1,1 @@
+M7 0.10t / M4 0.08e. Based on Test62-fix. Solar System uses original SHC Ephemeris method, UTC and site from OnStep, 100m assumed altitude. Search first case-insensitive substring in current USB catalog. Use target opens existing GoTo/Sync page. User object add retained; edit/delete not implemented. USB files unchanged. Compile and hardware test pending.

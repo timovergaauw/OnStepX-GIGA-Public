@@ -1,0 +1,3 @@
+Test20 / 0.09c
+M4 unchanged. M7 only; flash split 1+1 MB.
+Config > Limits / alignment > Open alignment. Read status; choose supported star count. Start only at home with tracking off. Use existing GoTo and hand controls to center each star; return and Accept star. Read status after movement. Save model invokes AW then existing USB snapshot. Polar refine invokes MP (moves mount); raw model coefficients shown in arcsec, not SWS latitude-corrected directions. STOP uses existing RPC. No model clear implemented. No automatic status polling on this page. No compile or hardware test performed. Test without drivers first; verify invalid states rejected, star progress, STOP, model save and cold boot.

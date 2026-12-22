@@ -1,0 +1,1 @@
+0.07h Test13: M7 only. Read-only axis parameter viewer, complete letter pages, local object slots, text dimming (not hardware backlight). No mount writes from touch. Not compiled. Full SWS parity and coordinate validation remain pending.

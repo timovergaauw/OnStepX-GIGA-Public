@@ -1,0 +1,1 @@
+Test43: read-only alignment coefficient page, GX00..GX08 and GX0a..GX0d. Phase in degrees, other values arcseconds. Unsupported replies show --; firmware returns zero for inapplicable flexure. No coefficient writes added. Test: open alignment, Model corrections, refresh, back; compare values with M4 replies. Compile and hardware test pending. M4 unchanged. Flash split 1+1 MB.

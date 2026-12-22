@@ -1,0 +1,1 @@
+M7 only; M4 006a unchanged. Local preview: per-axis drafts, encoder axis drafts, text keyboard, basic input validation, edited markers. No new command writes. Not compiled. Full SWS parity, live config reads, brightness, object search and full validation pending.

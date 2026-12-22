@@ -1,0 +1,58 @@
+GIGA 0.01 - compile-only, not for upload or motor operation
+Upstream: 5acfbfc51f516f5a89783fcf258cef0b0868f3e9 (10.29g)
+Added: src/HAL/mbed/GigaR1.h, src/pinmaps/Pins.GIGA.h.
+Modified: src/HAL/HAL.h, src/Constants.h, src/pinmaps/Models.h, Config.h.
+Serial A provisionally uses Serial1; serial B disabled in test configuration.
+NV_DEFAULT provisionally selects existing external I2C NV_24256 backend; no EEPROM assumed connected.
+Original motor and encoder sources unchanged. Mount drivers remain OFF as in upstream default configuration.
+No physical motor pins assigned. Hardware timers remain upstream empty fallback; no timing validation.
+No compile performed: Arduino GIGA toolchain unavailable in this environment.
+Select Arduino GIGA R1 WiFi, 1MB M7 + 1MB M4, M4 Co-processor. Verify only, do not upload.
+
+GIGA 0.01a: rename local D1 to dayValue in Calendars.cpp (GIGA pin macro conflict).
+Convert.cpp: GIGA-only bounded snprintf replacement for dtostrf, preserving existing format parser. Floating-point printf support requires target validation. Verify only; not compiled here.
+
+GIGA 0.01b: GigaR1.h defines digitalWriteF with HIGH/LOW normalization and HAL_GPIO_MODE_CAST. GpioBase.h uses the optional HAL cast for native GPIO modes. Other platform branches unchanged. External GPIO configurations not validated. Verify only; not compiled here.
+
+GIGA 0.02: experimental M4 hardware timer HAL, three channels TIM17/16/15, 4 MHz, original OnTask unchanged. APB2 clock calculated at initialization; rejects noninteger divider and already enabled timer clocks/IRQ. Interrupt priorities 5/6 provisional. Dynamic vector installation, cross-core peripheral ownership, clock calculation and timing must be validated on target. No motor pins or NV changes. Verify only, do not upload. No target compilation performed here.
+Bench test only. No drivers, motors, external power or other wiring.
+Upload OnStepX/OnStepX.ino to M4, then Test04_M7/Test04_M7.ino to M7.
+Use same 1MB+1MB split as Test03. Double reset if necessary.
+Original StepDirMotor and StepDirGeneric classes and scheduler, unchanged timer HAL.
+Normal telescope setup/loop replaced in this bench copy only; original preserved in 0.02 ZIP.
+No NV device needed by harness. Provisional D22/23 RA and D24/25 DEC.
+Mask 3 means motor init succeeded, not proof of hardware timer allocation.
+20s phases: 0 RA +40.1095 DEC 0; 1 +9600/+4800; 2 -9600/-4800; 3 both zero.
+Displayed rates are internal signed step counter deltas, not physical measurements.
+Square waveform requires up to 19200 interrupts/s on RA. No acceleration test yet.
+Not compiled or tested on hardware by author. Keep all external hardware disconnected.
+
+GIGA 0.03a: RPC include before OnStepX headers to avoid Y macro collision; explicit prepareMotor prototype after StepDir.h; driver pointer casts follow upstream Mount.axis.cpp. Only bench sketch changed; timer HAL, motor classes and M7 sketch unchanged. Target compilation not performed.
+
+GIGA 0.03b: Site.cpp: rename local D0 to daysAtMidnight to avoid GIGA pin macro; formula unchanged. Compilation pending.
+
+GIGA 0.03c: route native pinModeEx calls through optional HAL_NATIVE_PIN_MODE; GIGA selects Arduino Mbed PinName overload using digitalPinToPinName. Other platforms retain original call. Experimental linker fix; target build not verified.
+
+GIGA 0.03d: replace PinName overload with isolated Arduino-only GPIO translation unit (GigaGpio.cpp), using standard board pin numbers and typed mode. Target link not verified. Motor, timer and M7 sources unchanged.
+
+GIGA 0.03e: use explicit PinName overload in isolated GigaGpio.cpp, matching successful standalone M4 compile reported by tester. Full target build and physical GPIO behavior remain unverified. M7, motor, encoder and timer sources unchanged.
+
+GIGA 0.03f: tester clarified that the successful standalone M4 sketch used pinMode(pin, mode) with two int arguments, not the PinName overload. Restore exactly that call in GigaGpio.cpp. Full target link and physical GPIO remain unverified. No motor, encoder, timer or M7 changes.
+
+GIGA 0.03g: bench-only fix for duplicate axis motor registrations. Construct bench drivers and motors as function-local statics in setup after upstream global mount objects; ISR instance pointers then refer to bench motors. Keep driver inhibition, motor algorithms, timer HAL and M7 unchanged. Target compilation and runtime not verified.
+
+0.04: restore upstream setup/loop, add read-only RPC mailbox via upstream CommandBroker; temporary 32KiB RAM NV backend. No changes to motor or timer code.
+
+0.05 Test06f: USB-backed RAM, staged RPC boot/snapshot, separate OSX banks, bench latitude command.
+
+0.05k: allow second test latitude :St+52*10# in temporary RPC whitelist. Paired M7 diagnostic sketch distinguishes submit return codes. No changes to original command processor, HAL, encoders or NV storage.
+
+0.06 Test07: replace temporary RPC whitelist with bounded printable single-frame validation; M7 line input for general commands, C/U retained. Original broker, processor, HAL, NV and encoders unchanged. No-reply commands and transport timeouts remain limitations. Target compilation pending.
+
+0.06a: unique sketch names, port version RPC, explicit broker send mode, keepalive during reply polling, read burst test. Original libraries unchanged.
+
+GIGA 0.08f / Test67: native Feature 1 SWITCH on D28; active HIGH, default OFF, memory OFF. Motor pinmap, RPC and NV format unchanged. M7 partner 0.10x. Candidate: target compile and bench verification pending.
+
+Test67a package fix: restore required upstream src/plugins/Plugins.config.h with all plugins OFF; explicitly track the file. No firmware logic or pin changes.
+
+Test67b: GIGA M4 build exposed dtostrf() in the local auxiliary intervalometer formatter. Replace both calls with the existing platform-aware sprintF() helper, preserving the selected decimal precision (0–3). AUX SWITCH commands, pin mapping and M7 unchanged. Host formatting tests passed; Arduino rebuild pending.

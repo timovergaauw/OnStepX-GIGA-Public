@@ -1,0 +1,3 @@
+Test34 0.09q: read-only motor telemetry under Settings / Advanced settings / Motor telemetry.
+GXS[n] returns delta counts and velocity percent; GXSG[n] returns sg,trip,badMs,armed,latched. Strict CSV numeric validation; unsupported replies show unavailable. Manual refresh and axis navigation 1-9. No NV changes or tuning. M4 unchanged.
+Test without drivers: open diagnostics, motor telemetry, navigate axes, refresh, back. Unsupported drivers must not show numeric telemetry. With configured servo or enabled StallGuard compare values against original SWS. Verify handcontroller and USB regression. Compile M7 in Arduino IDE; flash split 1+1 MB. No compile or hardware test performed here.

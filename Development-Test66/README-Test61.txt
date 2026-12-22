@@ -1,0 +1,1 @@
+M7 0.10r / M4 0.08e unchanged. Mount: Track ON, Track OFF, Tracking each 120x48, font size 2, matching touch bounds. Set Home remains on Hand page. Catalog source unavailable; no catalog data or solar calculations added. Not compiled.

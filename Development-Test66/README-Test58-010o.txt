@@ -1,0 +1,1 @@
+Test58 M7 0.10o / M4 0.08d unchanged. Background read-only USB keepalive during hand movement; no concurrent FAT access from main loop. Stop/heartbeat retain priority; NV writes deferred until release and worker completion. Worker startup failure falls back to Test57 behavior. USB failure requests hand stop and halts UI loop. Not compiled or hardware tested.

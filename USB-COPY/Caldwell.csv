@@ -1,0 +1,109 @@
+C 1,DSO type 1,00:47:28,+85*16:11
+C 2 Bow-Tie Nebula,DSO type 9,00:13:01,+72*31:19
+C 3,DSO type 0,12:16:42,+69*27:45
+C 4 Iris Nebula,DSO type 10,21:01:36,+68*10:11
+C 5,DSO type 0,03:46:48,+68*05:47
+C 6 Cat's Eye Nebula,DSO type 9,17:58:33,+66*38:00
+C 7,DSO type 0,07:36:51,+65*36:09
+C 8,DSO type 1,01:29:33,+63*18:05
+C 9 Cave Nebula,DSO type 11,22:57:54,+62*31:06
+C 10,DSO type 1,01:46:16,+61*13:06
+C 11 Bubble Nebula,DSO type 11,23:20:46,+61*12:45
+C 12 Fireworks Galaxy,DSO type 0,20:34:52,+60*09:14
+C 13 Owl Cluster,DSO type 1,01:19:33,+58*17:27
+C 14 Dble Clstr  h&X Per,DSO type 13,02:20:42,+57*08:15
+C 15 Blinking Planetary,DSO type 9,19:44:48,+50*31:30
+C 16,DSO type 1,22:15:09,+49*53:51
+C 17,DSO type 0,00:33:12,+48*30:31
+C 18,DSO type 0,00:38:58,+48*20:15
+C 19 Cocoon Nebula,DSO type 12,21:53:29,+47*16:01
+C 20 North America Neb,DSO type 11,20:59:17,+44*31:44
+C 21,DSO type 0,12:28:11,+44*05:37
+C 22 Blue Snowball,DSO type 9,23:25:54,+42*32:06
+C 23,DSO type 0,02:22:33,+42*20:57
+C 24 Perseus A,DSO type 0,03:19:48,+41*30:42
+C 25,DSO type 8,07:38:08,+38*52:48
+C 26,DSO type 0,12:17:30,+37*48:26
+C 27 Crescent Nebula,DSO type 11,20:12:06,+38*21:18
+C 28,DSO type 1,01:57:35,+37*50:00
+C 29,DSO type 0,13:10:56,+37*03:33
+C 30,DSO type 0,22:37:04,+34*24:56
+C 31 Flaming Star Neb,DSO type 10,05:16:30,+34*21:22
+C 32 Whale Galaxy,DSO type 0,12:42:08,+32*32:29
+C 33 East Veil Nebula,DSO type 15,20:56:19,+31*44:34
+C 34 West Veil Nebula,DSO type 15,20:45:58,+30*35:42
+C 35,DSO type 0,13:00:08,+27*58:37
+C 36,DSO type 0,12:35:57,+27*57:36
+C 37,DSO type 1,20:11:56,+26*29:20
+C 38 Needle Galaxy,DSO type 0,12:36:21,+25*59:16
+C 39 Eskimo Nebula,DSO type 9,07:29:11,+20*54:42
+C 40,DSO type 0,11:20:04,+18*21:24
+C 41 Hyades,DSO type 1,04:26:54,+15*52:00
+C 42,DSO type 8,21:01:29,+16*11:15
+C 43,DSO type 0,00:03:15,+16*08:43
+C 44,DSO type 0,23:04:57,+12*19:22
+C 45,DSO type 0,13:37:32,+08*53:07
+C 46 Hubble's Var. Neb,DSO type 14,06:39:09,+08*44:39
+C 47,DSO type 8,20:34:12,+07*24:15
+C 48,DSO type 0,09:10:20,+07*02:16
+C 49 Rosette Nebula,DSO type 10,06:30:55,+05*02:57
+C 50,DSO type 12,06:31:56,+04*56:34
+C 51,DSO type 0,01:04:48,+02*07:04
+C 52,DSO type 0,12:48:36,-05*48:03
+C 53 Spindle Galaxy,DSO type 0,10:05:14,-07*43:07
+C 54,DSO type 1,08:00:02,-10*46:11
+C 55 Saturn Nebula,DSO type 9,21:04:11,-11*21:48
+C 56,DSO type 9,00:47:03,-11*52:19
+C 57 Barnard's Galaxy,DSO type 0,19:44:58,-14*48:12
+C 58,DSO type 1,07:17:43,-15*38:29
+C 59 Ghost of Jupiter,DSO type 9,10:24:46,-18*38:32
+C 60 Antennae Galaxies,DSO type 0,12:01:53,-18*52:03
+C 61 Antennae Galaxies,DSO type 0,12:01:53,-18*53:10
+C 62,DSO type 0,00:47:09,-20*45:37
+C 63 Helix Nebula,DSO type 9,22:29:38,-20*50:14
+C 64,DSO type 1,07:18:41,-24*57:15
+C 65 Sculptor Galaxy,DSO type 0,00:47:33,-25*17:18
+C 66,DSO type 8,14:39:36,-26*32:18
+C 67,DSO type 0,02:46:19,-30*16:30
+C 68,DSO type 10,19:01:56,-36*57:27
+C 69 Bug Nebula,DSO type 9,17:13:45,-37*06:11
+C 70,DSO type 0,00:54:54,-37*41:04
+C 71,DSO type 1,07:52:10,-38*32:00
+C 72,DSO type 0,00:14:54,-39*11:48
+C 73,DSO type 8,05:14:07,-40*02:48
+C 74 Eight Burst Nebula,DSO type 9,10:07:02,-40*26:12
+C 75,DSO type 1,16:25:20,-40*39:13
+C 76,DSO type 1,16:54:11,-41*49:27
+C 77 Centaurus A,DSO type 0,13:25:27,-43*01:09
+C 78,DSO type 8,18:08:02,-43*42:57
+C 79,DSO type 8,10:17:37,-46*24:40
+C 80 Omega Centauri,DSO type 8,13:26:46,-47*28:37
+C 81,DSO type 8,17:25:29,-48*25:22
+C 82,DSO type 1,16:41:20,-48*45:45
+C 83,DSO type 0,13:05:28,-49*28:06
+C 84,DSO type 8,13:46:27,-51*22:25
+C 85 Omicron Vel Clstr,DSO type 1,08:40:32,-53*02:08
+C 86,DSO type 8,17:40:42,-53*40:25
+C 87,DSO type 8,03:12:15,-55*13:00
+C 88,DSO type 1,15:05:30,-55*36:13
+C 89 S Norma Cluster,DSO type 1,16:18:51,-57*56:05
+C 90,DSO type 9,09:21:25,-58*18:42
+C 91 Wishing Well Clstr,DSO type 1,11:05:48,-58*46:14
+C 92 Eta Carinae Nebula,DSO type 11,10:45:09,-59*52:00
+C 93,DSO type 8,19:10:52,-59*58:55
+C 94 Jewel Box,DSO type 1,12:53:37,-60*21:23
+C 95,DSO type 1,16:03:18,-60*25:53
+C 96,DSO type 1,07:58:07,-60*45:13
+C 97 Pearl Cluster,DSO type 1,11:36:14,-61*36:19
+C 98,DSO type 1,12:42:17,-62*59:45
+C 99 Coalsack Nebula,DSO type 20,12:31:19,-63*44:36
+C 100 Lmbda Centauri Neb,DSO type 12,11:35:47,-63*01:11
+C 101,DSO type 0,19:09:46,-63*51:27
+C 102 Theta Car Cluster,DSO type 1,10:42:58,-64*23:39
+C 103 Tarantula Nebula,DSO type 11,05:38:42,-69*06:03
+C 104,DSO type 8,01:03:14,-70*50:54
+C 105,DSO type 8,12:59:35,-70*52:29
+C 106 47 Tucanae,DSO type 8,00:24:05,-72*04:53
+C 107,DSO type 8,16:25:49,-72*12:06
+C 108,DSO type 8,12:25:45,-72*39:33
+C 109,DSO type 9,10:09:21,-80*51:31

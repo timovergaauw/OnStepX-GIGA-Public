@@ -1,0 +1,5 @@
+OnStepX GIGA behuizing V1.00 - prototype
+K1-Max.3mf: drie losse onderdelen op bed, geen slicerprofiel of supports.
+Kast 128 x 94 x 50 mm, exclusief USB-kap (35 mm uitsteek). GX20 gat 19.3 mm, M6 blindgat 8 mm diameter x 9 mm diep (aanname insert), hartafstand 40 mm. M3 insertgaten 4.2 mm diameter x 6 mm diep. USB-kap interne ruimte ca. 32 x 23 x 16 mm; controleer stick. Zijvenster voor USB-C/reset, Boot bereikbaarheid niet bevestigd. LOLIN vlak voor bevestiging met tape, antennegat 6.5 mm. Display wordt aan PCB-rand geklemd, controleer speling en gebruik dunne zachte pads indien nodig. Geen vochtclassificatie. Geen fysieke printtest. STEP onderdelen in montagecoordinaten; STL onderdelen in printorientatie en bedpositie.
+
+V1.01: M3 insertgaten 3,8 x 3,4 mm. M6 zeskant 10,15 mm sleutelwijdte x 5,1 mm diep, doorvoer 6,5 mm. Overige geometrie ongewijzigd. Fysieke passing en belasting niet getest.

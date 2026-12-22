@@ -1,0 +1,1 @@
+Catalog CSV files for the M7 USB-A host. Copy these catalog files to the root of your USB storage device, preserving the original filenames. UserObjects is created by the touchscreen as needed.

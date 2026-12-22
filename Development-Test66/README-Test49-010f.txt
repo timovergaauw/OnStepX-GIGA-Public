@@ -1,0 +1,1 @@
+Limits / alignment: explicit footer Save, existing Save limits retained. Accept stages only. Readback checks all four limits. Horizon/overhead read replies strip trailing *. M4 unchanged. Compile and hardware test pending.

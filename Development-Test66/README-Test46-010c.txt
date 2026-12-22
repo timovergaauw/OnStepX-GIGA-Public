@@ -1,0 +1,1 @@
+Test46: M7 location/time read-only, refresh on entry, manual refresh and every 5 seconds. Configured SWS hotspot label via SWS_HOTSPOT_NAME. M4 unchanged. Compile and hardware test pending. Test SWS site/time changes and hand control.

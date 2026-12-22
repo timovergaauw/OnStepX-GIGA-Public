@@ -1,0 +1,1 @@
+Test64 M7 0.10u / M4 0.08e. Search ignores spaces and case; exact match and numeric prefix prioritized. User Objects edit/delete with confirmation and temporary file + backup. Existing backup blocks rewrite; recover UserObjects.bak manually if interrupted. Not compiled on Arduino.

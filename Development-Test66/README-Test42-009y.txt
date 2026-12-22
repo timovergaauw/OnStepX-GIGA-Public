@@ -1,0 +1,1 @@
+Test42: PEC worm parameters under Clock / PEC. Save checks idle, range, command acknowledgement, NV readback and USB snapshot. Reboot required for changed worm steps. No compilation or hardware test performed. M4 unchanged.

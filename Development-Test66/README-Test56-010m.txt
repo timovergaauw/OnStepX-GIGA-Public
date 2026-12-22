@@ -1,0 +1,1 @@
+Test56: based on Test55-fix. D prints existing diagnostics plus guide command counters, last move error, guide state and GPIO input register snapshots. GPIO snapshot is instantaneous, not pulse measurement. No timer or motor logic changes. Upload both cores. No compile/hardware verification.

@@ -1,0 +1,1 @@
+Test15 0.08b: upload M7 only; retain M4 0.08a. Flash split 1MB+1MB. Direction touch green (red in night mode), release restores color; STOP flashes red for at least 250ms without delay; selected rate highlighted. Color indicates touch, not motion. Existing RPC and heartbeat retained. Test without motor drivers. Compilation/hardware not verified.

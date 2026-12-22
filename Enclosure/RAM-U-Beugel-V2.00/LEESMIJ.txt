@@ -1,0 +1,28 @@
+OnStepX GIGA – RAM U-beugel V2.00 (12/2026)
+
+Uitgangspunt: door gebruiker aangeleverde originele part_2.stl.
+
+AANGEPAST
+- Ronde steel: Ø8 -> Ø10 mm.
+- Vrije steelhoogte: nominaal 5 mm tussen bovenkant U-beugel en bol-overgang.
+- Oorspronkelijke RAM-kogel: circa Ø25,22 mm behouden.
+- Complete bovenzijde verkort: nieuw totaal circa 54,34 mm; origineel 70,55 mm.
+- Kleine afschuining / overgang aan de voet van de steel.
+
+ONVERANDERD
+- U-beugel, poten en M3-gaten: originele STL-geometrie tot Z=25,15 mm behouden.
+- Positie RAM-kogel ten opzichte van de breedte en diepte van de U-beugel.
+
+Bestanden:
+- OnStepX-GIGA-RAM-U-Beugel-V2.00.stl: nieuwe printbare versie
+- Creality-K1-Max-RAM-U-V2.00.3mf: dezelfde STL als printobject
+- Origineel-RAM-U-Beugel.stl: ongewijzigd referentiemodel
+- build_v2.py: reproducerende scriptbron (numpy, scipy, shapely, trimesh)
+
+CONTROLE
+- Aangepaste STL is een gesloten manifold mesh (1 verbonden deel).
+- Originale M3-gaten zijn behouden in de geometrie.
+- De kogel en 5 mm steel zijn afgeleid van de oorspronkelijke STL,
+  niet van een fysiek gemeten RAM-klemontwerp.
+- Controleer de vrije draaibeweging met jouw RAM-klem in de praktijk.
+- PETG-sterkte, laaghechting en beweging bij aanraakbelasting zijn nog niet getest.
